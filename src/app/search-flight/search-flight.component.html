@@ -1,0 +1,83 @@
+<section class="reservation-card">
+  <h2>Search Flights</h2>
+
+  <form class="search-form" #searchflightForm="ngForm" (ngSubmit)="onSearchFlights()">
+    <div class="form-field">
+      <label for="city1">Flying From</label>
+      <select name="city1" id="city1" [(ngModel)]="city1" required>
+        <option value="LON">London</option>
+        <option value="BOM">Bombay</option>
+        <option value="DEL">Delhi</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="city2">Flying To</label>
+      <select name="city2" id="city2" [(ngModel)]="city2" required>
+        <option value="PAR">Paris</option>
+        <option value="BAN">Bangalore</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="departureDate">Departing</label>
+      <input type="date" id="departureDate" name="departureDate" [(ngModel)]="datevalue" required>
+    </div>
+
+    <button type="submit">Show Flights</button>
+  </form>
+</section>
+
+<section *ngIf="foundCities.length > 0" class="results-card">
+  <h3>Available Flights</h3>
+
+  <div *ngFor="let item of foundCities" class="flight-row">
+    <div>
+      <strong>{{ item.airline }}</strong>
+      <span>{{ item.sourceCity }} to {{ item.destinationCity }}</span>
+      <small>Date: {{ item.departureDate }} | Base Price: {{ formatPrice(item.basePrice) }}</small>
+    </div>
+    <button type="button" (click)="bookTickets(item)">Book Ticket</button>
+  </div>
+</section>
+
+<section *ngIf="showNoResult" class="message-card">
+  No flights available for that route and date.
+</section>
+
+<section *ngIf="showCustomerForm" class="reservation-card">
+  <h3>Fill Customer Details</h3>
+
+  <form class="passenger-form" #customerForm="ngForm" (ngSubmit)="viewConfirmation()">
+    <div class="form-field">
+      <label for="firstPerson">First Person</label>
+      <input type="text" id="firstPerson" name="firstPerson" [(ngModel)]="firstPerson" required>
+    </div>
+
+    <div class="form-field">
+      <label for="secondPerson">Second Person</label>
+      <input type="text" id="secondPerson" name="secondPerson" [(ngModel)]="secondPerson">
+    </div>
+
+    <div class="form-field">
+      <label for="firstChild">First Child</label>
+      <input type="text" id="firstChild" name="firstChild" [(ngModel)]="firstChild">
+    </div>
+
+    <div class="button-row">
+      <button type="submit" [disabled]="customerForm.invalid">Submit</button>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+</section>
+
+<section *ngIf="showViewConfirmationForm" class="ticket-card">
+  <h3>Your ticket was booked successfully</h3>
+
+  <div class="button-row">
+    <button type="button" (click)="viewTicket()">View Ticket</button>
+    <button type="button" (click)="downloadTicket()">Download Ticket</button>
+  </div>
+
+  <pre *ngIf="ticketContent">{{ ticketContent }}</pre>
+</section>
